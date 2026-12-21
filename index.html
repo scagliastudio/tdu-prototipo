@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing TDU prototipo</title>
+<meta name="claude:search" content="Prototipo navegable de la landing institucional de TDU, empresa de transporte y distribución urbana de Grupo Codylsa, armado en React con componentes de React Bits. Unas pestañas arriba muestran el mismo sitio en desktop, tablet y mobile dentro de un marco de dispositivo. Diseño blanco y azul institucional con acento rojo, fotos de la flota y del centro de distribución.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#00124e;--red:#cf2e26;--line:#d9deea;--bg:#eceff5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--navy);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{flex:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(2vw,12px);background:#fff;border-bottom:1px solid var(--line)}
+.bar img{height:40px;width:auto}
+.bar h1{margin:0;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.bar h1 span{display:block;font-weight:450;color:#5a6488;font-size:13px}
+.tabs{margin-inline:auto;display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg)}
+.tabs button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#4a5578;font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tabs button svg{width:18px;height:18px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.tabs button:hover:not([aria-selected=true]){color:var(--navy);background:#fff}
+.tabs button:focus-visible,.open:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.size{font-size:13px;color:#5a6488;font-variant-numeric:tabular-nums;min-width:110px;text-align:right}
+.open{font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line)}
+.open:hover{border-color:var(--navy)}
+.stage{flex:1;position:relative;overflow:hidden;display:grid;place-items:center;padding:20px}
+.dev{position:relative;transform-origin:center center;background:#0b0f1e;box-shadow:0 30px 70px -20px rgba(0,18,78,.45);transition:width .35s ease,height .35s ease,border-radius .35s ease,padding .35s ease}
+.dev iframe{display:block;width:100%;height:100%;border:0;background:#fff;border-radius:inherit}
+.dev[data-v=desktop]{padding:28px 0 0;border-radius:12px}
+.dev[data-v=desktop]::before{content:"";position:absolute;top:10px;left:14px;width:52px;height:10px;background:radial-gradient(circle at 5px 5px,#ff5f57 4.5px,transparent 5px),radial-gradient(circle at 23px 5px,#febc2e 4.5px,transparent 5px),radial-gradient(circle at 41px 5px,#28c840 4.5px,transparent 5px)}
+.dev[data-v=desktop] iframe{border-radius:0 0 12px 12px}
+.dev[data-v=tablet]{padding:22px;border-radius:36px}
+.dev[data-v=tablet] iframe{border-radius:14px}
+.dev[data-v=mobile]{padding:14px;border-radius:52px}
+.dev[data-v=mobile] iframe{border-radius:40px}
+.dev[data-v=mobile]::before{content:"";position:absolute;top:24px;left:50%;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#0b0f1e;z-index:2}
+@media(max-width:720px){.bar h1 span,.size,.open{display:none}.tabs{margin-inline:0 0}.tabs button{padding:0 12px}.tabs button .l{display:none}}
+@media(prefers-reduced-motion:reduce){.dev{transition:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+ <img src="img/isologotipo.svg" alt="TDU" width="211" height="181">
+ <h1>Landing TDU<span>Prototipo navegable · React + React Bits</span></h1>
+ <div class="tabs" role="tablist" aria-label="Vista del sitio">
+  <button role="tab" id="t-desktop" data-v="desktop" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="l">Desktop</span></button>
+  <button role="tab" id="t-tablet" data-v="tablet" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/></svg><span class="l">Tablet</span></button>
+  <button role="tab" id="t-mobile" data-v="mobile" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span class="l">Mobile</span></button>
+ </div>
+ <span class="size" id="size" aria-live="polite"></span>
+ <a class="open" href="sitio.html" target="_blank" rel="noopener">Abrir sitio solo</a>
+</div>
+<main class="stage" id="stage">
+ <div class="dev" id="dev" data-v="desktop" role="tabpanel"><iframe id="frame" src="sitio.html" title="Sitio TDU"></iframe></div>
+</main>
+<script>
+{
+const V={desktop:{w:1440,h:900,label:'1440 × 900'},tablet:{w:834,h:1112,label:'834 × 1112'},mobile:{w:390,h:844,label:'390 × 844'}};
+const PAD={desktop:[0,28],tablet:[44,44],mobile:[28,28]};
+const stage=document.getElementById('stage'),dev=document.getElementById('dev'),size=document.getElementById('size');
+const tabs=[...document.querySelectorAll('.tabs button')];
+let cur='desktop';
+const fit=()=>{
+ const v=V[cur],[px,py]=PAD[cur];
+ const aw=stage.clientWidth-40,ah=stage.clientHeight-40;
+ let w=v.w+px,h=v.h+py,s;
+ if(cur==='desktop'){ // el escritorio ocupa todo el alto disponible
+  s=Math.min(1,aw/w);h=Math.max(h,ah/s);
+ }else s=Math.min(1,aw/w,ah/h);
+ dev.style.width=w+'px';dev.style.height=h+'px';
+ dev.style.transform=`scale(${s})`;
+ dev.style.margin=`${-(h-h*s)/2}px ${-(w-w*s)/2}px`;
+ size.textContent=v.label+(s<1?` · ${Math.round(s*100)} %`:'');
+};
+const show=v=>{
+ if(!V[v])v='desktop';cur=v;dev.dataset.v=v;
+ tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ fit();
+};
+tabs.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.v);if(location.hash!=='#'+b.dataset.v)history.replaceState(null,'','#'+b.dataset.v)}));
+document.querySelector('.tabs').addEventListener('keydown',e=>{
+ if(!/Arrow(Left|Right)/.test(e.key))return;
+ const i=tabs.findIndex(b=>b.dataset.v===cur),n=tabs[(i+(e.key==='ArrowRight'?1:2))%3];
+ n.focus();n.click();
+});
+const ro=new ResizeObserver(fit);ro.observe(stage);
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
