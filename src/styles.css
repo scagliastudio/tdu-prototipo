@@ -76,7 +76,6 @@ body.menu .mnav{opacity:1;transform:none;visibility:visible}
  .hero .wrap{min-height:0;padding-top:8px}
  .hstats div{padding-right:8px}
  .hstats b{font-size:21px}
- .fab .t{display:none}
 }
 
 /* numeros */
@@ -237,22 +236,6 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding-block:56p
 .js .rv:not(.in){opacity:0;transform:translateY(28px)}
 
 /* notas del prototipo */
-.nt{display:none}
-body.notes .nt{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.3 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:8px;background:#fff6d6;color:#5b4500;border:1px solid #e9cf72;margin:0 0 14px;max-width:100%;letter-spacing:0;vertical-align:middle}
-body.notes .nt.sup{background:#fde9e7;color:#8f1d17;border-color:#f0b2ad}
-body.notes .nt::before{content:"React Bits";font-weight:700;opacity:.7}
-body.notes .nt.sup::before{content:"Supuesto"}
-.fab{position:fixed;right:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--navy);font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,18,78,.25),0 0 0 1px var(--line);cursor:pointer}
-.fab .m{display:none}@media(max-width:700px){.fab .m{display:inline}}
-.fab i{font-style:normal;display:grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;font-size:13px;padding:0 6px}
-body.notes .fab{background:var(--navy);color:#fff}
-.panel{position:fixed;right:16px;bottom:76px;z-index:45;width:min(380px,calc(100vw - 32px));max-height:min(70vh,620px);overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,18,78,.3),0 0 0 1px var(--line);padding:22px;display:none}
-body.notes .panel{display:block}
-.panel h4{margin:0 0 4px;font-size:17px}
-.panel>p{font-size:14px;color:var(--mute)}
-.panel h5{margin:18px 0 8px;font-size:13px;color:var(--red)}
-.panel ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:6px;color:var(--mute)}
-.panel ul b{color:var(--navy);font-weight:600}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv:not(.in){opacity:1;transform:none}}
 

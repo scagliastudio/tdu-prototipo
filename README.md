@@ -32,4 +32,4 @@ Las páginas llevan `noindex` para que no aparezcan en buscadores.
 
 ## Supuestos a confirmar con TDU
 
-Partidos y comunas de la cobertura, ubicación de los centros, detalle de "Ver más", opciones de "Tipo de consulta", misión y visión, redes y textos legales del pie. El panel "Notas del prototipo" los marca en el sitio.
+Partidos y comunas de la cobertura, ubicación de los centros, detalle de "Ver más", opciones de "Tipo de consulta", misión y visión, redes y textos legales del pie.

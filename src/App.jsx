@@ -78,7 +78,6 @@ const Reveal = ({ children, ...p }) => (
   </AnimatedContent>
 );
 
-const Note = ({ children, sup }) => <span className={'nt' + (sup ? ' sup' : '')}>{children}</span>;
 
 const Eyebrow = ({ children }) => <div className="eyebrow">{children}</div>;
 
@@ -207,8 +206,6 @@ function Soluciones({ onOpen }) {
   return (
     <section className="band" id="soluciones">
       <div className="wrap">
-        <Note>SpotlightCard en cada card · Carousel en mobile</Note>
-        <Note sup>Detalle de "Ver más" a completar con TDU</Note>
         <Reveal>
           <Eyebrow>Soluciones</Eyebrow>
           <h2>Soluciones para una distribución eficiente</h2>
@@ -261,7 +258,6 @@ function SolDialog({ idx, onClose }) {
           <button className="x" onClick={onClose} aria-label="Cerrar">×</button>
           <img src={img(s[2] + '.webp')} alt={s[0]} />
           <div className="dlg">
-            <Note sup>Texto de detalle provisorio, a validar con TDU</Note>
             <h3 id="dsol-t">{s[0]}</h3>
             <p>{s[1]}</p>
             <ul>{s[3].map(x => <li key={x}>{x}</li>)}</ul>
@@ -302,7 +298,6 @@ function ContactForm() {
         </select>
       </div>
       <div className="f w"><label htmlFor="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" placeholder="Contanos sobre tu operación: volumen, zonas, frecuencia…" /></div>
-      <span className="nt sup" style={{ gridColumn: '1/-1', justifySelf: 'start' }}>Opciones de "Tipo de consulta" a definir</span>
       <button className="btn red" type="submit">Enviar</button>
       <p className="ok" role="status">¡Gracias! Recibimos tu consulta y te respondemos a la brevedad. <small>(Prototipo: no se envía.)</small></p>
     </form>
@@ -342,7 +337,6 @@ function CvDialog({ open, onClose }) {
         <div className="f w"><span className="lbl">CV (PDF, hasta 5 MB)</span>
           <div className="file"><input type="file" id="cv-file" accept=".pdf,.doc,.docx" onChange={e => setFile(e.target.files[0]?.name || '')} /><label htmlFor="cv-file">Elegir archivo</label><span>{file || 'Ningún archivo seleccionado'}</span></div>
         </div>
-        <span className="nt sup" style={{ gridColumn: '1/-1', justifySelf: 'start' }}>Los CV llegan a RR.HH. del grupo; el mail no se muestra</span>
         <button className="btn red" type="submit">Enviar CV</button>
         <p className="ok" role="status">¡Listo! Recibimos tu CV. <small>(Prototipo: no se envía.)</small></p>
       </form>
@@ -350,46 +344,6 @@ function CvDialog({ open, onClose }) {
   );
 }
 
-function Notes() {
-  const [on, setOn] = useState(() => {
-    try { return !!localStorage.getItem('tdu-notes'); } catch { return false; }
-  });
-  useEffect(() => {
-    document.body.classList.toggle('notes', on);
-    try { localStorage.setItem('tdu-notes', on ? '1' : ''); } catch { /* sin storage */ }
-  }, [on]);
-  return (
-    <>
-      <button className="fab" aria-expanded={on} aria-controls="panel" onClick={() => setOn(!on)}>
-        <span className="t">Notas del prototipo</span><span className="m" aria-hidden="true">Notas</span> <i>7</i>
-      </button>
-      <aside className="panel" id="panel" aria-label="Notas del prototipo">
-        <h4>Notas del prototipo</h4>
-        <p>Con las notas activas se ve, sobre cada sección, qué componente de React Bits usa y qué falta confirmar.</p>
-        <h5>Para confirmar con TDU</h5>
-        <ul>
-          <li><b>Ver más de soluciones:</b> el detalle es provisorio, armado con datos del wireframe.</li>
-          <li><b>Tipo de consulta:</b> opciones propuestas, a definir.</li>
-          <li><b>Mapa de cobertura:</b> cartografía real del Instituto Geográfico Nacional; falta confirmar qué partidos y comunas cubre cada corredor y la dirección de los centros.</li>
-          <li><b>Misión y visión:</b> pendientes de aprobación; el bloque queda preparado para sumarse después de Valores.</li>
-          <li><b>Centros operativos:</b> nomenclatura unificada como CD Santos Lugares. Confirmar dirección.</li>
-          <li><b>Trabajá con nosotros:</b> formulario con adjunto, sin mostrar el mail de RR.HH.</li>
-          <li><b>Pie de página:</b> redes y textos legales a confirmar.</li>
-        </ul>
-        <h5>Componentes de React Bits en uso</h5>
-        <ul>
-          <li><b>PillNav:</b> menú en desktop y tablet.</li>
-          <li><b>StaggeredMenu:</b> menú en mobile.</li>
-          <li><b>SplitText:</b> título de la portada.</li>
-          <li><b>CountUp:</b> cifras de Números y Cobertura.</li>
-          <li><b>AnimatedContent:</b> entrada de cada bloque al hacer scroll.</li>
-          <li><b>SpotlightCard:</b> cards de Soluciones y bloque del diferencial.</li>
-          <li><b>Carousel:</b> Soluciones en mobile.</li>
-        </ul>
-      </aside>
-    </>
-  );
-}
 
 export default function App() {
   const desktopNav = useMedia('(min-width: 861px)');
@@ -423,7 +377,6 @@ export default function App() {
             </picture>
           </div>
           <div className="wrap">
-            <div><Note>SplitText en el título · PillNav y StaggeredMenu en el menú</Note></div>
             <div className="kick">Transporte y distribución urbana</div>
             <SplitText
               tag="h1"
@@ -454,7 +407,6 @@ export default function App() {
         {/* 02 Números */}
         <section className="band" id="numeros">
           <div className="wrap">
-            <Note>CountUp en cada cifra · AnimatedContent · video sin sonido en loop</Note>
             <Reveal>
               <Eyebrow>TDU en números</Eyebrow>
               <h2>Una operación que se mide todos los días</h2>
@@ -474,7 +426,6 @@ export default function App() {
         <section className="band soft" id="por-que">
           <div className="wrap why">
             <div>
-              <Note>AnimatedContent con entrada escalonada</Note>
               <Reveal>
                 <Eyebrow>Propuesta de valor</Eyebrow>
                 <h2>Por qué elegir TDU</h2>
@@ -511,7 +462,6 @@ export default function App() {
               >
                 <img src={img('03-diferencial-seguimiento.webp')} alt="Centro de monitoreo de TDU con el mapa de unidades en pantalla" loading="lazy" />
                 <div className="tx">
-                  <Note>SpotlightCard</Note>
                   <b>Nuestro diferencial</b>
                   <p>Un sistema de seguimiento integral para tener todas las variables de cada entrega bajo control.</p>
                   <div className="tags"><span>Supervisores de ruta</span><span>Equipos de modulación</span><span>Rastreo satelital</span><span>Telemetría</span></div>
@@ -526,7 +476,6 @@ export default function App() {
           <div className="wrap vals">
             <Reveal distance={40}><figure><img src={img('04-valores.webp')} alt="Integrante del equipo de TDU en la oficina" loading="lazy" /></figure></Reveal>
             <div>
-              <Note>Acordeón con AnimatedContent</Note>
               <Reveal>
                 <Eyebrow>Nuestros valores</Eyebrow>
                 <h2>Lo que guía cada decisión</h2>
@@ -543,7 +492,6 @@ export default function App() {
         <section className="band soft" id="cobertura">
           <div className="wrap cov">
             <div>
-              <Note>CountUp en cifras · AnimatedContent</Note>
               <Reveal>
                 <Eyebrow>Cobertura</Eyebrow>
                 <h2>Corredor norte y oeste del AMBA</h2>
@@ -559,7 +507,6 @@ export default function App() {
               </AnimatedContent>
             </div>
             <Reveal className="map" scale={0.97} distance={20}>
-              <Note sup>Partidos, comunas y ubicación de centros a confirmar con TDU</Note>
               <CoverageMap />
             </Reveal>
           </div>
@@ -579,7 +526,6 @@ export default function App() {
             <Reveal distance={50}>
               <div className="exp">
                 <div className="tx">
-                  <Note>AnimatedContent en chips · CountUp en "24 h"</Note>
                   <Eyebrow>Expertise</Eyebrow>
                   <h2>Especialistas en distribución urbana</h2>
                   <p className="lead">Resolvemos los desafíos de la ciudad.</p>
@@ -636,13 +582,11 @@ export default function App() {
             <div><h4>Contacto</h4><ul><li><a href="mailto:comercial@tdu-sa.com">comercial@tdu-sa.com</a></li><li><a href="#cobertura">CD Santos Lugares</a></li><li><a href="#cobertura">Pacheco Trade Center II</a></li></ul></div>
           </div>
           <div className="legal"><span>© 2026 TDU · Grupo Codylsa</span><span>tdu-sa.com</span></div>
-          <span className="nt sup" style={{ marginTop: 16 }}>Contenido del pie (redes, legales) a confirmar</span>
         </div>
       </footer>
 
       <SolDialog idx={sol} onClose={() => setSol(null)} />
       <CvDialog open={cv} onClose={() => setCv(false)} />
-      <Notes />
     </>
   );
 }
