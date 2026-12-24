@@ -356,3 +356,11 @@ form.flat{border:0;border-radius:0}
 .ccen ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ccen li{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:600}
 .ccen li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(0,18,78,.18)}
+
+/* Números: video en lugar de la foto (24/12) */
+.wvid{position:relative;overflow:hidden;background:var(--navy)}
+.wvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+.wvid-btn{position:absolute;right:16px;bottom:16px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,18,78,.5);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s}
+.wvid-btn:hover{background:rgba(0,18,78,.8)}
+.wvid-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wvid-btn svg{width:14px;height:14px}

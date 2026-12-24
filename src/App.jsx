@@ -82,6 +82,54 @@ const Note = ({ children, sup }) => <span className={'nt' + (sup ? ' sup' : '')}
 
 const Eyebrow = ({ children }) => <div className="eyebrow">{children}</div>;
 
+// Números: video institucional sin sonido, en loop. Se reproduce solo cuando está
+// en pantalla. Con "reducir movimiento" activado, o si no carga, queda la foto.
+function NumVideo() {
+  const still = useMedia('(prefers-reduced-motion: reduce)');
+  const ref = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const userPaused = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !userPaused.current) el.play().catch(() => {});
+      else el.pause();
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [still, failed]);
+  if (still || failed) {
+    return <img className="wide" src={img('02-numeros-banda.webp')} alt="Patio del CD Santos Lugares con la flota TDU en los muelles" loading="lazy" />;
+  }
+  const toggle = () => {
+    const el = ref.current;
+    if (el.paused) { userPaused.current = false; el.play(); setPaused(false); }
+    else { userPaused.current = true; el.pause(); setPaused(true); }
+  };
+  return (
+    <div className="wide wvid">
+      <video
+        ref={ref}
+        src={img('02-numeros-video.mp4')}
+        poster={img('02-numeros-video-poster.webp')}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label="Video institucional: la flota TDU y el CD Santos Lugares en operación"
+        onError={() => setFailed(true)}
+      />
+      <button type="button" className="wvid-btn" onClick={toggle} aria-label={paused ? 'Reproducir video' : 'Pausar video'}>
+        {paused
+          ? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+          : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /></svg>}
+      </button>
+    </div>
+  );
+}
+
 function Header({ active }) {
   return (
     <header className="hdr">
@@ -406,7 +454,7 @@ export default function App() {
         {/* 02 Números */}
         <section className="band" id="numeros">
           <div className="wrap">
-            <Note>CountUp en cada cifra · AnimatedContent</Note>
+            <Note>CountUp en cada cifra · AnimatedContent · video sin sonido en loop</Note>
             <Reveal>
               <Eyebrow>TDU en números</Eyebrow>
               <h2>Una operación que se mide todos los días</h2>
@@ -417,7 +465,7 @@ export default function App() {
               ))}
             </AnimatedContent>
             <Reveal distance={50}>
-              <img className="wide" src={img('02-numeros-banda.webp')} alt="Patio del CD Santos Lugares con la flota TDU en los muelles" loading="lazy" />
+              <NumVideo />
             </Reveal>
           </div>
         </section>
