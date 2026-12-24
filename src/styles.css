@@ -347,3 +347,8 @@ form.flat{border:0;border-radius:0}
 .wvid-btn:hover{background:rgba(0,18,78,.8)}
 .wvid-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wvid-btn svg{width:14px;height:14px}
+
+/* Puntos a confirmar con TDU (24/12) */
+.confirm{display:inline-block;font:500 13px/1.3 Inter,system-ui,sans-serif;padding:5px 10px;border-radius:12px;background:#fdeceb;color:#9c1f19;border:1px solid #f3c3bf;margin:0 0 14px;max-width:100%;letter-spacing:0;vertical-align:middle}
+.confirm::before{content:"A confirmar · ";font-weight:700;white-space:nowrap}
+.map .confirm{position:relative;z-index:2}

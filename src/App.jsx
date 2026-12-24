@@ -79,6 +79,9 @@ const Reveal = ({ children, ...p }) => (
 );
 
 
+// Marca breve de contenido pendiente de confirmación por TDU
+const Confirm = ({ children, style }) => <span className="confirm" style={style}>{children}</span>;
+
 const Eyebrow = ({ children }) => <div className="eyebrow">{children}</div>;
 
 // Números: video institucional sin sonido, en loop. Se reproduce solo cuando está
@@ -206,6 +209,7 @@ function Soluciones({ onOpen }) {
   return (
     <section className="band" id="soluciones">
       <div className="wrap">
+        <Confirm>Detalle de "Ver más"</Confirm>
         <Reveal>
           <Eyebrow>Soluciones</Eyebrow>
           <h2>Soluciones para una distribución eficiente</h2>
@@ -258,6 +262,7 @@ function SolDialog({ idx, onClose }) {
           <button className="x" onClick={onClose} aria-label="Cerrar">×</button>
           <img src={img(s[2] + '.webp')} alt={s[0]} />
           <div className="dlg">
+            <Confirm>Texto de detalle</Confirm>
             <h3 id="dsol-t">{s[0]}</h3>
             <p>{s[1]}</p>
             <ul>{s[3].map(x => <li key={x}>{x}</li>)}</ul>
@@ -298,6 +303,7 @@ function ContactForm() {
         </select>
       </div>
       <div className="f w"><label htmlFor="c-msg">Mensaje</label><textarea id="c-msg" name="mensaje" placeholder="Contanos sobre tu operación: volumen, zonas, frecuencia…" /></div>
+      <Confirm style={{ gridColumn: '1/-1', justifySelf: 'start' }}>Opciones de "Tipo de consulta"</Confirm>
       <button className="btn red" type="submit">Enviar</button>
       <p className="ok" role="status">¡Gracias! Recibimos tu consulta y te respondemos a la brevedad. <small>(Prototipo: no se envía.)</small></p>
     </form>
@@ -507,6 +513,7 @@ export default function App() {
               </AnimatedContent>
             </div>
             <Reveal className="map" scale={0.97} distance={20}>
+              <Confirm>Partidos, comunas y ubicación de los centros</Confirm>
               <CoverageMap />
             </Reveal>
           </div>
@@ -582,6 +589,7 @@ export default function App() {
             <div><h4>Contacto</h4><ul><li><a href="mailto:comercial@tdu-sa.com">comercial@tdu-sa.com</a></li><li><a href="#cobertura">CD Santos Lugares</a></li><li><a href="#cobertura">Pacheco Trade Center II</a></li></ul></div>
           </div>
           <div className="legal"><span>© 2026 TDU · Grupo Codylsa</span><span>tdu-sa.com</span></div>
+          <Confirm style={{ marginTop: 16 }}>Redes y textos legales</Confirm>
         </div>
       </footer>
 
