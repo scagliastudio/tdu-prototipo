@@ -278,7 +278,7 @@ form.flat{border:0;border-radius:0}
 .cmap-frame svg{display:block;width:100%;height:auto}
 .cm-p{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.16);stroke-width:1;stroke-linejoin:round;transition:fill .3s,opacity .3s;cursor:pointer}
 .cm-p.cov{fill:rgba(255,255,255,.28)}
-.cm-p.cov.on{fill:#fff;stroke:rgba(0,18,78,.28);stroke-width:1.2}
+.cm-p.cov.on{fill:#fff;stroke:#b8bdcd;stroke-width:1.4}
 .cm-p.cov.on.oeste{fill:#dfe5f6}
 .cm-p.hv{fill:rgba(255,255,255,.38)}
 .cm-p.cov.on.hv{fill:#ffd9d6;stroke:var(--red);stroke-width:2}
