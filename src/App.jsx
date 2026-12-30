@@ -480,7 +480,7 @@ export default function App() {
         {/* 04 Valores */}
         <section className="band navy" id="valores">
           <div className="wrap vals">
-            <Reveal distance={40}><figure><img src={img('04-valores.webp')} alt="Camión TDU en el patio del CD Santos Lugares" loading="lazy" /></figure></Reveal>
+            <Reveal distance={40}><figure><img src={img('04-valores.webp')} alt="Utilitario TDU frente al CD Santos Lugares" loading="lazy" /></figure></Reveal>
             <div>
               <Reveal>
                 <Eyebrow>Nuestros valores</Eyebrow>
@@ -541,7 +541,7 @@ export default function App() {
                   </AnimatedContent>
                   <div className="big"><b><i>&lt;</i> <CountUp to={24} duration={1.4} /> h</b><span>Tiempo real de preparación y entrega de pedidos.</span></div>
                 </div>
-                <div className="ph"><img src={img('07-expertise.webp')} alt="Camión TDU en un muelle de carga" loading="lazy" /></div>
+                <div className="ph"><img src={img('07-expertise.webp')} alt="Camiones TDU en los muelles del CD Santos Lugares" loading="lazy" /></div>
               </div>
             </Reveal>
           </div>
@@ -564,7 +564,7 @@ export default function App() {
             </div>
             <Reveal distance={50}>
               <div className="join" id="trabaja">
-                <img src={img('08-trabaja-con-nosotros.webp')} alt="Camión TDU saliendo de la nave del CD Santos Lugares" loading="lazy" />
+                <img src={img('08-trabaja-con-nosotros.webp')} alt="Camión TDU en un muelle del CD Santos Lugares" loading="lazy" />
                 <div className="tx">
                   <Eyebrow>Trabajá con nosotros</Eyebrow>
                   <h2>Sumate al equipo</h2>
