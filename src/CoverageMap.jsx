@@ -61,7 +61,7 @@ export default function CoverageMap() {
             </g>
           ))}
           <Tag x={AMBA.pins[0].xy[0]} y={AMBA.pins[0].xy[1] + 46} anchor="middle" text="CD Santos Lugares" />
-          <Tag x={AMBA.pins[1].xy[0] + 20} y={AMBA.pins[1].xy[1] - 30} text="Pacheco Trade Center II" />
+          <Tag x={AMBA.pins[1].xy[0]} y={AMBA.pins[1].xy[1] - 30} anchor="middle" text="Pacheco Trade Center II" />
         </svg>
 
         <div className={'cmap-info' + (info ? ' show' : '')} aria-live="polite">
